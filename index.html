@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Profiles</title>
+    <style>
+        body {
+            background: linear-gradient(45deg, #FF6B6B 0%, #4ECDC4 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-picture-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-picture {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4ECDC4;
+        }
+
+        .upload-button {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4ECDC4;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-picture-container:hover .upload-button {
+            opacity: 1;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #4ECDC4;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .save-button {
+            background: linear-gradient(45deg, #4ECDC4 0%, #FF6B6B 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: white;">Team Profiles</h1>
+
+        <div class="profiles-grid">
+            <!-- Profile 1 -->
+            <div class="profile-card">
+                <h2 style="text-align: center;">Profile 1</h2>
+                <div class="profile-picture-container">
+                    <img src="https://via.placeholder.com/150" alt="Profile 1" class="profile-picture"
+                        id="profile1-img">
+                    <label class="upload-button">
+                        📸 Upload Photo
+                        <input type="file" accept="image/*" style="display: none;"
+                            onchange="uploadImage(this, 'profile1-img')">
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Hobbies:</label>
+                    <textarea id="hobbies1" placeholder="Enter your hobbies"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Favorite Quote:</label>
+                    <input type="text" id="quote1" placeholder="Enter your favorite quote">
+                </div>
+                <div class="form-group">
+                    <label>Favorite Food:</label>
+                    <input type="text" id="food1" placeholder="Enter your favorite food">
+                </div>
+                <button class="save-button" onclick="saveProfile(1)">Save Profile</button>
+            </div>
+
+            <!-- Profile 2 -->
+            <div class="profile-card">
+                <h2 style="text-align: center;">Profile 2</h2>
+                <div class="profile-picture-container">
+                    <img src="https://via.placeholder.com/150" alt="Profile 2" class="profile-picture"
+                        id="profile2-img">
+                    <label class="upload-button">
+                        📸 Upload Photo
+                        <input type="file" accept="image/*" style="display: none;"
+                            onchange="uploadImage(this, 'profile2-img')">
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Hobbies:</label>
+                    <textarea id="hobbies2" placeholder="Enter your hobbies"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Favorite Quote:</label>
+                    <input type="text" id="quote2" placeholder="Enter your favorite quote">
+                </div>
+                <div class="form-group">
+                    <label>Favorite Food:</label>
+                    <input type="text" id="food2" placeholder="Enter your favorite food">
+                </div>
+                <button class="save-button" onclick="saveProfile(2)">Save Profile</button>
+            </div>
+
+            <!-- Profile 3 -->
+            <div class="profile-card">
+                <h2 style="text-align: center;">Profile 3</h2>
+                <div class="profile-picture-container">
+                    <img src="https://via.placeholder.com/150" alt="Profile 3" class="profile-picture"
+                        id="profile3-img">
+                    <label class="upload-button">
+                        📸 Upload Photo
+                        <input type="file" accept="image/*" style="display: none;"
+                            onchange="uploadImage(this, 'profile3-img')">
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Hobbies:</label>
+                    <textarea id="hobbies3" placeholder="Enter your hobbies"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Favorite Quote:</label>
+                    <input type="text" id="quote3" placeholder="Enter your favorite quote">
+                </div>
+                <div class="form-group">
+                    <label>Favorite Food:</label>
+                    <input type="text" id="food3" placeholder="Enter your favorite food">
+                </div>
+                <button class="save-button" onclick="saveProfile(3)">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function uploadImage(input, imgId) {
+            const file = input.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById(imgId).src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveProfile(profileNum) {
+            const hobbies = document.getElementById(`hobbies${profileNum}`).value;
+            const quote = document.getElementById(`quote${profileNum}`).value;
+            const food = document.getElementById(`food${profileNum}`).value;
+
+            alert(`Profile ${profileNum} saved!\n\nHobbies: ${hobbies}\nQuote: ${quote}\nFavorite Food: ${food}`);
+        }
+    </script>
+</body>
+
+</html>
